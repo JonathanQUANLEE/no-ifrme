@@ -1,0 +1,19 @@
+2026/04/07 10:37:29 : 模式:RealityMode，Lod:Medium
+2026/04/07 10:40:12 : All document processors finish successfully:
+FROM 0-场布_土建模型-->158678 triangles,Geometry empty element ids(0):
+FROM 01-浅圆仓_土建模型_REF[649111]-->5164703 triangles,Geometry empty element ids(0):
+FROM 02-提升塔_土建模型_REF[649114]-->35844 triangles,Geometry empty element ids(0):
+FROM 03-散装平方仓_土建模型_REF[649117]-->349645 triangles,Geometry empty element ids(0):
+FROM 04-消防泵房及发电机房_土建模型_REF[649120]-->38955 triangles,Geometry empty element ids(0):
+FROM 05-检化验室_土建模型_REF[649123]-->35347 triangles,Geometry empty element ids(0):
+FROM 06-消防水池_土建模型_REF[649126]-->18390 triangles,Geometry empty element ids(0):
+
+0-场布_土建模型 （主模型+链接模型） 转换成功。
+	1# 0-场布_土建模型.rvt：成功。
+	2# 01-浅圆仓_土建模型_REF[649111].rvt：成功。
+	3# 02-提升塔_土建模型_REF[649114].rvt：成功。
+	4# 03-散装平方仓_土建模型_REF[649117].rvt：成功。
+	5# 04-消防泵房及发电机房_土建模型_REF[649120].rvt：成功。
+	6# 05-检化验室_土建模型_REF[649123].rvt：成功。
+	7# 06-消防水池_土建模型_REF[649126].rvt：成功。
+

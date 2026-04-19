@@ -1,0 +1,9 @@
+{
+  "test": {
+    "path": "res_skybox/depths.txt",
+    "status": 200,
+    "content_length": 47,
+    "is_binary": true,
+    "preview": "þÿÿÿServer -> The Res Normal File is invalid 1\u0000"
+  }
+}

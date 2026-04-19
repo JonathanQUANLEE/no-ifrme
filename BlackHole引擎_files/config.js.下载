@@ -1,0 +1,17 @@
+/*
+ * @Author: Lemon C
+ * @Date: 2024-04-19 12:22:21
+ * @LastEditTime: 2024-05-15 14:55:42
+ */
+window.serverBaseUrl = 'https://engine3.bjblackhole.com/blackHole3D/basic';
+window.serverUrl = 'https://developer.bjblackhole.com/api/developercenter';
+
+window.imageBaseUrl = 'https://developer.bjblackhole.com/ImageServer';
+window.exampleUrl = 'https://demo.bjblackhole.com/default.aspx';
+
+window.downloadBaseUrl = 'https://developer.bjblackhole.com/api/developercenter/download'//文件查看下载
+
+window.platformUrl = 'https://engine3.bjblackhole.com/BlackHole/index.html#/login';//转换平台
+
+// 通用超时时间
+window.commonTimeout = 30000;
