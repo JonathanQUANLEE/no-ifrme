@@ -1,0 +1,38 @@
+{
+  "data": {
+    "shareId": "3a20b7a4-71de-9a8b-9dc6-a82c3147e085",
+    "resourceId": "3a20b74b-7a74-c964-4590-30044c79ab5c",
+    "viewMode": "Plane",
+    "dataType": "",
+    "token": "1D8F68608B8358998BB85B8AB8DC818B1878AB8A28F58",
+    "shareItem": {
+      "sharedId": "3a20b7a4-71de-9a8b-9dc6-a82c3147e085",
+      "endTime": "2026-05-19 19:19:32",
+      "shareStatus": 0,
+      "resourceId": "3a20b74b-7a74-c964-4590-30044c79ab5c",
+      "shareToUseId": null,
+      "shareFormUseId": "3a20637d-fb39-af26-1067-264da342c707",
+      "loginMode": {
+        "value": "Paas",
+        "displayName": "Paas平台登录"
+      },
+      "platformMode": {
+        "value": "BlackHole",
+        "displayName": "黑洞平台"
+      },
+      "shareFormUserTrialing": false,
+      "shareFormUserEffective": false,
+      "shareFormUserExpirationTime": "",
+      "shareType": 2,
+      "resourceType": 0,
+      "resourceSubType": 0
+    },
+    "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+    "commonUrl": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=res_gol001",
+    "isMinio": false,
+    "resMode": "local",
+    "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d"
+  },
+  "isSuccess": true,
+  "errMsg": ""
+}

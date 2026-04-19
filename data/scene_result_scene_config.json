@@ -1,0 +1,22 @@
+{
+  "data": {
+    "sceneId": "3a20b74b-7a74-c964-4590-30044c79ab5c",
+    "projId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d",
+    "sceneName": "16",
+    "thumbnail": "",
+    "coordinatesType": "EPSG",
+    "coordinates": "EPSG:2002",
+    "componentTreeId": null,
+    "status": 1,
+    "latestConvertStatus": 5,
+    "defaultViewStatus": 1,
+    "displayMode": "Plane",
+    "enableAnchorPointShow": true,
+    "dataSetPosition": [],
+    "componentPosition": [],
+    "lastModificationTime": "2026-04-19T19:19:17.526839",
+    "creationTime": "2026-04-19T17:42:21.556521"
+  },
+  "isSuccess": true,
+  "errMsg": ""
+}

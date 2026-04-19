@@ -1,0 +1,212 @@
+[
+  {
+    "shareViewUrl": "https://engine3.bjblackhole.com/BlackHole/index.html#/shareView/3a20a20505f017a0e995dbc7c8e75619",
+    "shareId": "3a20a20505f017a0e995dbc7c8e75619",
+    "modelName": "模型_3a20a205",
+    "request": {
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "method": "POST",
+      "protocol": "webem",
+      "dir": "url_res04",
+      "pathRaw": "3a20a1143894887c538e5f3be09ba013/hugemodel/hlod_cache/0/3a20a1143894887c538e5f3be09ba013/picture/dxt1/8_0.dat",
+      "resId": "3a20a1143894887c538e5f3be09ba013",
+      "filetimel": "117782144",
+      "filetimeh": "31247486",
+      "packpath": "3a20a1143894887c538e5f3be09ba013\\hugemodel\\hlod_cache\\0\\3a20a1143894887c538e5f3be09ba013.pak",
+      "packtimel": "137782144",
+      "packtimeh": "31247486"
+    },
+    "networkMeta": {
+      "statusCode": 200,
+      "contentType": "text/plain;charset=UTF-8",
+      "capturedAt": "2026-04-15 16:27:03"
+    },
+    "shareInfo": {
+      "resourceId": "3a20a114-3894-887c-538e-5f3be09ba013",
+      "dataType": "bim",
+      "token": "E18BA87D8538688A48B586283987A8C38228A584B8D28AD8",
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d"
+    }
+  },
+  {
+    "shareViewUrl": "https://engine3.bjblackhole.com/BlackHole/index.html#/shareView/3a20a2056be9b8edc1ffaaf89639e388",
+    "shareId": "3a20a2056be9b8edc1ffaaf89639e388",
+    "modelName": "模型_3a20a205",
+    "request": {
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "method": "POST",
+      "protocol": "webem",
+      "dir": "url_res04",
+      "pathRaw": "3a20a1142df7e3a29b807d4c884cc395/hugemodel/hlod_cache/0/3a20a1142df7e3a29b807d4c884cc395/picture/dxt1/8_0.dat",
+      "resId": "3a20a1142df7e3a29b807d4c884cc395",
+      "filetimel": "117782144",
+      "filetimeh": "31247486",
+      "packpath": "3a20a1142df7e3a29b807d4c884cc395\\hugemodel\\hlod_cache\\0\\3a20a1142df7e3a29b807d4c884cc395.pak",
+      "packtimel": "137782144",
+      "packtimeh": "31247486"
+    },
+    "networkMeta": {
+      "statusCode": 200,
+      "contentType": "text/plain;charset=UTF-8",
+      "capturedAt": "2026-04-15 16:27:03"
+    },
+    "shareInfo": {
+      "resourceId": "3a20a114-2df7-e3a2-9b80-7d4c884cc395",
+      "dataType": "bim",
+      "token": "CF8CF8BA8C68728EE84F8298788D88608E28618C9848D8",
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d"
+    }
+  },
+  {
+    "shareViewUrl": "https://engine3.bjblackhole.com/BlackHole/index.html#/shareView/3a20a205c5fd7d6ffda714af4bd33871",
+    "shareId": "3a20a205c5fd7d6ffda714af4bd33871",
+    "modelName": "模型_3a20a205",
+    "request": {
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "method": "POST",
+      "protocol": "webem",
+      "dir": "url_res04",
+      "pathRaw": "3a20a1140d0e75452edb1ff9e5ce578d/hugemodel/hlod_cache/0/3a20a1140d0e75452edb1ff9e5ce578d/picture/dxt1/8_0.dat",
+      "resId": "3a20a1140d0e75452edb1ff9e5ce578d",
+      "filetimel": "117782144",
+      "filetimeh": "31247486",
+      "packpath": "3a20a1140d0e75452edb1ff9e5ce578d\\hugemodel\\hlod_cache\\0\\3a20a1140d0e75452edb1ff9e5ce578d.pak",
+      "packtimel": "137782144",
+      "packtimeh": "31247486"
+    },
+    "networkMeta": {
+      "statusCode": 200,
+      "contentType": "text/plain;charset=UTF-8",
+      "capturedAt": "2026-04-15 16:27:03"
+    },
+    "shareInfo": {
+      "resourceId": "3a20a114-0d0e-7545-2edb-1ff9e5ce578d",
+      "dataType": "bim",
+      "token": "5485585E8D48108548A28E98138AD8AF87886D8A68AA8808",
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d"
+    }
+  },
+  {
+    "shareViewUrl": "https://engine3.bjblackhole.com/BlackHole/index.html#/shareView/3a20a205f78b576c6e043720bfbf583d",
+    "shareId": "3a20a205f78b576c6e043720bfbf583d",
+    "modelName": "模型_3a20a205",
+    "request": {
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "method": "POST",
+      "protocol": "webem",
+      "dir": "url_res04",
+      "pathRaw": "3a20a11404be8262db89f5df7c478b13/hugemodel/hlod_cache/0/3a20a11404be8262db89f5df7c478b13/picture/dxt1/8_0.dat",
+      "resId": "3a20a11404be8262db89f5df7c478b13",
+      "filetimel": "117782144",
+      "filetimeh": "31247486",
+      "packpath": "3a20a11404be8262db89f5df7c478b13\\hugemodel\\hlod_cache\\0\\3a20a11404be8262db89f5df7c478b13.pak",
+      "packtimel": "137782144",
+      "packtimeh": "31247486"
+    },
+    "networkMeta": {
+      "statusCode": 200,
+      "contentType": "text/plain;charset=UTF-8",
+      "capturedAt": "2026-04-15 16:27:03"
+    },
+    "shareInfo": {
+      "resourceId": "3a20a114-04be-8262-db89-f5df7c478b13",
+      "dataType": "bim",
+      "token": "3F8958CF8798BC8B981C82A81C8888A582F8EE89D8F68F18",
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d"
+    }
+  },
+  {
+    "shareViewUrl": "https://engine3.bjblackhole.com/BlackHole/index.html#/shareView/3a20a20625d80cbee0281051d3e1769d",
+    "shareId": "3a20a20625d80cbee0281051d3e1769d",
+    "modelName": "模型_3a20a206",
+    "request": {
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "method": "POST",
+      "protocol": "webem",
+      "dir": "url_res04",
+      "pathRaw": "3a20a11389ebb873a7c246a28a82ca3b/hugemodel/hlod_cache/0/3a20a11389ebb873a7c246a28a82ca3b/picture/dxt1/8_0.dat",
+      "resId": "3a20a11389ebb873a7c246a28a82ca3b",
+      "filetimel": "117782144",
+      "filetimeh": "31247486",
+      "packpath": "3a20a11389ebb873a7c246a28a82ca3b\\hugemodel\\hlod_cache\\0\\3a20a11389ebb873a7c246a28a82ca3b.pak",
+      "packtimel": "137782144",
+      "packtimeh": "31247486"
+    },
+    "networkMeta": {
+      "statusCode": 200,
+      "contentType": "text/plain;charset=UTF-8",
+      "capturedAt": "2026-04-15 16:27:04"
+    },
+    "shareInfo": {
+      "resourceId": "3a20a113-89eb-b873-a7c2-46a28a82ca3b",
+      "dataType": "bim",
+      "token": "D885181286A8738BC81D8E68DD8BF85F8F98488A781B8CF8",
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d"
+    }
+  },
+  {
+    "shareViewUrl": "https://engine3.bjblackhole.com/BlackHole/index.html#/shareView/3a20a206540f405fadfa41739eb693fb",
+    "shareId": "3a20a206540f405fadfa41739eb693fb",
+    "modelName": "模型_3a20a206",
+    "request": {
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "method": "POST",
+      "protocol": "webem",
+      "dir": "url_res04",
+      "pathRaw": "3a20a11378c226e38bbc730f15f14181/hugemodel/hlod_cache/0/3a20a11378c226e38bbc730f15f14181/picture/dxt1/8_0.dat",
+      "resId": "3a20a11378c226e38bbc730f15f14181",
+      "filetimel": "117782144",
+      "filetimeh": "31247486",
+      "packpath": "3a20a11378c226e38bbc730f15f14181\\hugemodel\\hlod_cache\\0\\3a20a11378c226e38bbc730f15f14181.pak",
+      "packtimel": "137782144",
+      "packtimeh": "31247486"
+    },
+    "networkMeta": {
+      "statusCode": 200,
+      "contentType": "text/plain;charset=UTF-8",
+      "capturedAt": "2026-04-15 16:27:04"
+    },
+    "shareInfo": {
+      "resourceId": "3a20a113-78c2-26e3-8bbc-730f15f14181",
+      "dataType": "bim",
+      "token": "FD87D8418AE8F282687F8A38E68DC8978338A68608D486F8",
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d"
+    }
+  },
+  {
+    "shareViewUrl": "https://engine3.bjblackhole.com/BlackHole/index.html#/shareView/3a20a2059aefe390c985c56c4a5d3d93",
+    "shareId": "3a20a2059aefe390c985c56c4a5d3d93",
+    "modelName": "模型_3a20a205",
+    "request": {
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "method": "POST",
+      "protocol": "webem",
+      "dir": "url_res04",
+      "pathRaw": "3a20a11420abcb0a17a38812da14a76f/hugemodel/hlod_cache/0/3a20a11420abcb0a17a38812da14a76f/picture/dxt1/8_0.dat",
+      "resId": "3a20a11420abcb0a17a38812da14a76f",
+      "filetimel": "117782144",
+      "filetimeh": "31247486",
+      "packpath": "3a20a11420abcb0a17a38812da14a76f\\hugemodel\\hlod_cache\\0\\3a20a11420abcb0a17a38812da14a76f.pak",
+      "packtimel": "137782144",
+      "packtimeh": "31247486"
+    },
+    "networkMeta": {
+      "statusCode": 200,
+      "contentType": "text/plain;charset=UTF-8",
+      "capturedAt": "2026-04-15 16:27:04"
+    },
+    "shareInfo": {
+      "resourceId": "3a20a114-20ab-cb0a-17a3-8812da14a76f",
+      "dataType": "bim",
+      "token": "E88785A8978D28B7857838D884C8581A87781687086F8",
+      "resourcesAddress": "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes",
+      "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d"
+    }
+  }
+]

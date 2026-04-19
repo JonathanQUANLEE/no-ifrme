@@ -1,0 +1,12 @@
+{
+  "data": [
+    {
+      "memberNames": [
+        "$"
+      ],
+      "errorMessage": "The JSON value could not be converted to Platform.AutoConvert.Project.AutoConvert.ProjectMgr.Request.ReqViewUserProjectModel. Path: $ | LineNumber: 0 | BytePositionInLine: 1."
+    }
+  ],
+  "isSuccess": false,
+  "errMsg": "字段[$]The JSON value could not be converted to Platform.AutoConvert.Project.AutoConvert.ProjectMgr.Request.ReqViewUserProjectModel. Path: $ | LineNumber: 0 | BytePositionInLine: 1."
+}
