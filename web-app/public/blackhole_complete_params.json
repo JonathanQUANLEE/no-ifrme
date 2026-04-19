@@ -1,0 +1,79 @@
+[
+  {
+    "modelName": "[revit]06-消防水池_土建模型",
+    "shareId": "3a20b70147d6023b6c0d19ac4f087992",
+    "resId": "3a20a1143894887c538e5f3be09ba013",
+    "dataSetId": "3a20a114-3894-887c-538e-5f3be09ba013",
+    "resourcesAddress": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20a1143894887c538e5f3be09ba013",
+    "token": "308A085A82085E8BF8986D8358D98638538708E58D38638",
+    "commonUrl": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=res_gol001",
+    "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d",
+    "transInfo": [[1,1,1],[0,0,0,1],[0,0,0]]
+  },
+  {
+    "modelName": "[revit]05-检化验室_土建模型",
+    "shareId": "3a20b70a17670bda1e8f5b933fa72ea7",
+    "resId": "3a20a1142df7e3a29b807d4c884cc395",
+    "dataSetId": "3a20a114-2df7-e3a2-9b80-7d4c884cc395",
+    "resourcesAddress": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20a1142df7e3a29b807d4c884cc395",
+    "token": "6385F86D8FE8D881988983882384C8148D68798E084B88C8",
+    "commonUrl": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=res_gol001",
+    "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d",
+    "transInfo": [[1,1,1],[0,0,0,1],[0,0,0]]
+  },
+  {
+    "modelName": "[revit]04-消防泵房及发电机房_土建模型",
+    "shareId": "3a20b70a42e448bdbcea55dd38361b3c",
+    "resId": "3a20a11420abcb0a17a38812da14a76f",
+    "dataSetId": "3a20a114-20ab-cb0a-17a3-8812da14a76f",
+    "resourcesAddress": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20a11420abcb0a17a38812da14a76f",
+    "token": "5A88C89C8C58E184288D84886C8148CA8458AD8978B8438",
+    "commonUrl": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=res_gol001",
+    "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d",
+    "transInfo": [[1,1,1],[0,0,0,1],[0,0,0]]
+  },
+  {
+    "modelName": "[revit]03-散装平方仓_土建模型",
+    "shareId": "3a20b70a73a1ba0c3926ed803629661f",
+    "resId": "3a20a1140d0e75452edb1ff9e5ce578d",
+    "dataSetId": "3a20a114-0d0e-7545-2edb-1ff9e5ce578d",
+    "resourcesAddress": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20a1140d0e75452edb1ff9e5ce578d",
+    "token": "ED8681B81B8498D784F8B089E8F18148A78FD8678DF8FF8",
+    "commonUrl": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=res_gol001",
+    "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d",
+    "transInfo": [[1,1,1],[0,0,0,1],[0,0,0]]
+  },
+  {
+    "modelName": "[revit]02-提升塔_土建模型",
+    "shareId": "3a20b70aaa3ab1177a6ac2303edd85c2",
+    "resId": "3a20a11404be8262db89f5df7c478b13",
+    "dataSetId": "3a20a114-04be-8262-db89-f5df7c478b13",
+    "resourcesAddress": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20a11404be8262db89f5df7c478b13",
+    "token": "BB8A08885D82B8268E281D84E89384885E8508408228148",
+    "commonUrl": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=res_gol001",
+    "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d",
+    "transInfo": [[1,1,1],[0,0,0,1],[0,0,0]]
+  },
+  {
+    "modelName": "[revit]01-浅圆仓_土建模型",
+    "shareId": "3a20b70ade85c8f0cb553f8a9b21e29f",
+    "resId": "3a20a11389ebb873a7c246a28a82ca3b",
+    "dataSetId": "3a20a113-89eb-b873-a7c2-46a28a82ca3b",
+    "resourcesAddress": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20a11389ebb873a7c246a28a82ca3b",
+    "token": "65888658582986388584886183F8AC8D88E28D98B28F18",
+    "commonUrl": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=res_gol001",
+    "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d",
+    "transInfo": [[1,1,1],[0,0,0,1],[0,0,0]]
+  },
+  {
+    "modelName": "[revit]0-场布_土建模型",
+    "shareId": "3a20b70b7cf94d2c48a9ed154380b957",
+    "resId": "3a20a11378c226e38bbc730f15f14181",
+    "dataSetId": "3a20a113-78c2-26e3-8bbc-730f15f14181",
+    "resourcesAddress": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20a11378c226e38bbc730f15f14181",
+    "token": "F48B48CD8188E78A085486C85A8F78CA8988338638F38D88",
+    "commonUrl": "/bh-engine/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=res_gol001",
+    "projectZoneId": "3a20a110-9b35-ac98-72b5-22ed65db9d3d",
+    "transInfo": [[1,1,1],[0,0,0,1],[0,0,0]]
+  }
+]
