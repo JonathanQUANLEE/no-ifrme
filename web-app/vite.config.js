@@ -12,22 +12,39 @@ function blackholeEngineProxyPlugin() {
     name: 'blackhole-engine-proxy',
     configureServer(server) {
       server.middlewares.use('/bh-engine', (req, res) => {
+        if (req.method === 'OPTIONS') {
+          res.setHeader('Access-Control-Allow-Origin', '*')
+          res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+          res.setHeader('Access-Control-Allow-Headers', 'Authorization, Token, Content-Type')
+          res.statusCode = 204
+          res.end()
+          return
+        }
+
         // Build the actual target URL
         // req.url will be like: /api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=xxx
         const targetUrl = new URL(
           'https://engine3.bjblackhole.com/engineweb' + req.url
         )
 
+        const upstreamMethod = 'POST'
+        const headers = Object.assign({}, req.headers, {
+          'host': targetUrl.hostname,
+          'origin': 'https://engine3.bjblackhole.com',
+          'referer': 'https://engine3.bjblackhole.com/BlackHole/index.html',
+        })
+
+        // Engine resource endpoint accepts POST; strip transfer-specific headers
+        // from the browser request before forwarding.
+        delete headers['content-length']
+        delete headers['Content-Length']
+
         const options = {
           hostname: targetUrl.hostname,
           port: 443,
           path: targetUrl.pathname + targetUrl.search,
-          method: req.method,
-          headers: Object.assign({}, req.headers, {
-            'host': targetUrl.hostname,
-            'origin': 'https://engine3.bjblackhole.com',
-            'referer': 'https://engine3.bjblackhole.com/BlackHole/index.html',
-          }),
+          method: upstreamMethod,
+          headers,
           rejectUnauthorized: false,
         }
 
@@ -58,7 +75,13 @@ function blackholeEngineProxyPlugin() {
           res.end('Proxy error: ' + err.message)
         })
 
-        // FORWARD THE REQUEST BODY FROM BROWSER TO UPSTREAM
+        // The browser typically calls this resource by GET without a body.
+        // Forward it upstream as an empty POST to avoid 405 dead-ends.
+        if (req.method === 'GET' || req.method === 'HEAD') {
+          proxyReq.end()
+          return
+        }
+
         req.pipe(proxyReq)
       })
     }

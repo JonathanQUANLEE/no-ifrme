@@ -2,8 +2,6 @@
    粮库数字孪生驾驶舱 — 沉浸式透明HUD样式
    ═══════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -127,7 +125,7 @@ body {
 }
 
 .brand-name {
-  font-family: 'Orbitron', sans-serif;
+  font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: #fff;
@@ -198,7 +196,7 @@ body {
 }
 
 .hud-clock {
-  font-family: 'Orbitron', monospace;
+  font-family: Consolas, "Courier New", monospace;
   font-size: 14px;
   color: var(--hud-accent);
   letter-spacing: 1px;
@@ -408,7 +406,7 @@ body {
   font-size: 16px;
   font-weight: 700;
   color: #fff;
-  font-family: 'Orbitron', monospace;
+  font-family: Consolas, "Courier New", monospace;
   text-shadow: 0 0 6px rgba(255,255,255,0.2);
   transition: all 0.3s;
 }
@@ -807,7 +805,7 @@ button:active {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--hud-border);
-  font-family: 'Orbitron', monospace;
+  font-family: Consolas, "Courier New", monospace;
   letter-spacing: 0.5px;
   box-shadow: 0 0 12px rgba(64,158,255,0.08);
 }

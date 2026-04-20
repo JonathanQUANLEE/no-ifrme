@@ -8,6 +8,51 @@ const modelFiles = [
   "[revit]06-消防水池_土建模型_ref[649126].pak"
 ];
 
+const platformDataSetManifestSeed = [
+  {
+    modelName: "客户上传模型 1",
+    dataSetId: "3a207831-4b00-ad57-035d-9cb013426e71",
+    resId: "3a2078314b00ad57035d9cb013426e71",
+    resourcesAddress: "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a2078314b00ad57035d9cb013426e71"
+  },
+  {
+    modelName: "客户上传模型 2",
+    dataSetId: "3a207831-739c-1c78-e4ca-78cd25366378",
+    resId: "3a207831739c1c78e4ca78cd25366378",
+    resourcesAddress: "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a207831739c1c78e4ca78cd25366378"
+  },
+  {
+    modelName: "客户上传模型 3",
+    dataSetId: "3a207831-c952-d842-d6ed-7779bb101598",
+    resId: "3a207831c952d842d6ed7779bb101598",
+    resourcesAddress: "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a207831c952d842d6ed7779bb101598"
+  },
+  {
+    modelName: "客户上传模型 4",
+    dataSetId: "3a207832-04d8-adf6-c90e-38c5013ac204",
+    resId: "3a20783204d8adf6c90e38c5013ac204",
+    resourcesAddress: "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20783204d8adf6c90e38c5013ac204"
+  },
+  {
+    modelName: "客户上传模型 5",
+    dataSetId: "3a207821-bbf1-e820-d4c5-c0ffeba139ab",
+    resId: "3a207821bbf1e820d4c5c0ffeba139ab",
+    resourcesAddress: "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a207821bbf1e820d4c5c0ffeba139ab"
+  },
+  {
+    modelName: "客户上传模型 6",
+    dataSetId: "3a207832-6967-0724-bbfd-f1e9db997bda",
+    resId: "3a20783269670724bbfdf1e9db997bda",
+    resourcesAddress: "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a20783269670724bbfdf1e9db997bda"
+  },
+  {
+    modelName: "客户上传模型 7",
+    dataSetId: "3a207832-c03b-6583-1aec-a1db014c7a88",
+    resId: "3a207832c03b65831aeca1db014c7a88",
+    resourcesAddress: "https://engine3.bjblackhole.com/engineweb/api/autoconvert/EngineRes/RequestEngineRes?dir=url_res04&path=3a207832c03b65831aeca1db014c7a88"
+  }
+];
+
 const paths = {
   temperature: "/cj_temp/cj_temp/cj_temperature.csv",
   air: "/cj_temp/cj_temp/sg_ck_air.csv",
@@ -43,8 +88,9 @@ const engine = {
   currentDataSetConfig: null,
   currentDataSetIndex: 0,
   platformTotalDataSetCount: 0,
+  platformDataSetManifest: [],
   loadTimeoutId: null,
-  dataSetTimeoutMs: 300000,
+  dataSetTimeoutMs: 30000,
   cameraLocated: false
 };
 
@@ -92,6 +138,7 @@ const state = {
 
 const el = {
   modelList: document.getElementById("modelList"),
+  dataSourcePreview: document.getElementById("dataSourcePreview"),
   warehouseMap: document.getElementById("warehouseMap"),
   detail: document.getElementById("warehouseDetail"),
   dName: document.getElementById("dName"),
@@ -167,10 +214,21 @@ const el = {
   expandedOverlay: document.getElementById("expandedOverlay"),
   closeExpandedBtn: document.getElementById("closeExpandedBtn"),
   expandedTitle: document.getElementById("expandedTitle"),
-  hudClock: document.getElementById("hudClock")
+  hudClock: document.getElementById("hudClock"),
+  viewNorthBtn: document.getElementById("viewNorthBtn"),
+  viewSouthBtn: document.getElementById("viewSouthBtn"),
+  viewEastBtn: document.getElementById("viewEastBtn"),
+  viewWestBtn: document.getElementById("viewWestBtn"),
+  viewTopBtn: document.getElementById("viewTopBtn"),
+  viewOverviewBtn: document.getElementById("viewOverviewBtn"),
+  viewHomeBtn: document.getElementById("viewHomeBtn"),
+  usePlatformBtn: document.getElementById("usePlatformBtn"),
+  useOfficialBtn: document.getElementById("useOfficialBtn"),
+  useLocalBtn: document.getElementById("useLocalBtn")
 };
 
 const menuMemoryKey = "grain_demo_menu_selection_v1";
+const dataSourceMemoryKey = "grain_demo_data_source";
 
 function parseCSV(text) {
   const rows = [];
@@ -339,8 +397,107 @@ function mapDeviceStatus(raw) {
   return "运行";
 }
 
+function getRequestedDataSource() {
+  return (engine.requestedDataSource || "platform").toLowerCase();
+}
+
+function getSourceLabel(source) {
+  if (source === "platform") {
+    return "我的7个模型";
+  }
+  if (source === "local") {
+    return "本地模型";
+  }
+  return "官方模型";
+}
+
+function persistDataSourceSelection(source) {
+  try {
+    window.localStorage.setItem(dataSourceMemoryKey, source);
+  } catch (_error) {
+  }
+}
+
+function switchDataSource(source) {
+  const nextSource = (source || "platform").toLowerCase();
+  persistDataSourceSelection(nextSource);
+  const url = new URL(window.location.href);
+  url.searchParams.set("dataSource", nextSource);
+  window.location.href = url.toString();
+}
+
+function updateDataSourceButtons() {
+  const requestedSource = getRequestedDataSource();
+  const bindings = [
+    [el.usePlatformBtn, "platform", "我的7个模型"],
+    [el.useOfficialBtn, "official", "官方模型"],
+    [el.useLocalBtn, "local", "本地模型"]
+  ];
+  bindings.forEach(([button, source, label]) => {
+    if (!button) {
+      return;
+    }
+    const active = requestedSource === source;
+    button.textContent = active ? `${label}中` : label;
+    button.disabled = active;
+  });
+}
+
+function getManifestState(config, index) {
+  const resId = config?.resId || config?.dataSetId || "";
+  const isCurrent = !!engine.currentDataSetConfig && (engine.currentDataSetConfig.resId || engine.currentDataSetConfig.dataSetId || "") === resId;
+  const failed = engine.failedDataSetConfigs.find(item => (item.resId || item.dataSetId || "") === resId);
+  const loaded = engine.loadedDataSetConfigs.find(item => (item.resId || item.dataSetId || "") === resId);
+  if (failed) {
+    return { tone: "failed", prefix: "失败", detail: failed.reason || "资源异常" };
+  }
+  if (loaded) {
+    return { tone: "loaded", prefix: "已加载", detail: getDataSetLabel(config, index) };
+  }
+  if (isCurrent) {
+    return { tone: "loading", prefix: "加载中", detail: getDataSetLabel(config, index) };
+  }
+  return { tone: "pending", prefix: "待加载", detail: getDataSetLabel(config, index) };
+}
+
+function updateDataSourceSummary() {
+  updateDataSourceButtons();
+  if (!el.dataSourcePreview) {
+    return;
+  }
+  const requestedSource = getRequestedDataSource();
+  const activeSource = engine.activeDataSetSource || requestedSource;
+  const manifestCount = engine.platformDataSetManifest.length;
+  const lines = [
+    `请求来源：${getSourceLabel(requestedSource)}`,
+    `实际来源：${getSourceLabel(activeSource)}`,
+    `SDK来源：${getSdkSummary()}`
+  ];
+  if (requestedSource === "platform") {
+    lines.push(`客户模型数：${manifestCount || 0}`);
+    lines.push(`成功/失败：${engine.loadedDataSetConfigs.length}/${engine.failedDataSetConfigs.length}`);
+  } else if (requestedSource === "local") {
+    lines.push(engine.usingLocal ? "本地模型：已命中 total.xml" : "本地模型：未发现，已回退");
+  } else {
+    lines.push("当前以官方示例模型作为稳定兜底。");
+  }
+  if (activeSource !== requestedSource) {
+    lines.push(`已自动回退到 ${getSourceLabel(activeSource)}。`);
+  }
+  el.dataSourcePreview.textContent = lines.join("\n");
+}
+
 function buildModelList() {
-  el.modelList.innerHTML = modelFiles.map((m, i) => `<div class="model-item">${i + 1}. ${m}</div>`).join("");
+  const manifest = engine.platformDataSetManifest.length ? engine.platformDataSetManifest : [];
+  if (manifest.length) {
+    el.modelList.innerHTML = manifest.map((config, index) => {
+      const stateInfo = getManifestState(config, index);
+      return `<div class="model-item">[${stateInfo.prefix}] ${stateInfo.detail}</div>`;
+    }).join("");
+  } else {
+    el.modelList.innerHTML = modelFiles.map((m, i) => `<div class="model-item">${i + 1}. ${m}</div>`).join("");
+  }
+  updateDataSourceSummary();
 }
 
 function showSceneAlert(text) {
@@ -355,7 +512,9 @@ function showSceneAlert(text) {
 }
 
 function setEngineStatus(text) {
+  console.log("[BlackHole STATUS]", text);
   el.engineStatus.textContent = `引擎状态：${text}`;
+  buildModelList();
 }
 
 function getSdkSummary() {
@@ -363,10 +522,11 @@ function getSdkSummary() {
 }
 
 function getDataSetSummary() {
-  if (engine.activeDataSetSource === "platform") {
-    return "模型平台";
+  const activeSource = (engine.activeDataSetSource || getRequestedDataSource() || "official").toLowerCase();
+  if (activeSource === "platform") {
+    return "我的7个模型";
   }
-  if (engine.activeDataSetSource === "local") {
+  if (activeSource === "local") {
     return "模型本地";
   }
   return "模型官方";
@@ -404,10 +564,10 @@ function startDataSetLoadTimer() {
 }
 
 function applyEngineRuntimeSettings() {
-  window.BlackHole3D.Common.setMaxResMemMB(3000);
-  window.BlackHole3D.Common.setExpectMaxInstMemMB(2200);
-  window.BlackHole3D.Common.setExpectMaxInstDrawFaceNum(12000000);
-  window.BlackHole3D.Common.setPageLoadLev(1);
+  window.BlackHole3D.Common.setMaxResMemMB(5500);
+  window.BlackHole3D.Common.setExpectMaxInstMemMB(4500);
+  window.BlackHole3D.Common.setExpectMaxInstDrawFaceNum(20000000);
+  window.BlackHole3D.Common.setPageLoadLev(2);
   try {
     window.BlackHole3D.Graphics.setSysUIPanelVisible(false);
     window.BlackHole3D.Graphics.setViewCubeVisible(false);
@@ -426,9 +586,85 @@ function locateCameraOnce() {
   }
 }
 
+function getLoadedSceneBounds() {
+  try {
+    const sceneBounds = window.BlackHole3D?.Common?.getSceBV?.();
+    if (Array.isArray(sceneBounds) && sceneBounds.length === 6 && sceneBounds.every(Number.isFinite)) {
+      return sceneBounds;
+    }
+  } catch (_error) {
+  }
+
+  try {
+    const ids = window.BlackHole3D?.Model?.getAllDataSetId?.() || [];
+    const boundsList = ids
+      .map(id => window.BlackHole3D?.BIM?.getTotalBV?.(id))
+      .filter(bounds => Array.isArray(bounds) && bounds.length === 6 && bounds.every(Number.isFinite));
+    if (!boundsList.length) {
+      return null;
+    }
+    return [
+      Math.min(...boundsList.map(bounds => bounds[0])),
+      Math.max(...boundsList.map(bounds => bounds[1])),
+      Math.min(...boundsList.map(bounds => bounds[2])),
+      Math.max(...boundsList.map(bounds => bounds[3])),
+      Math.min(...boundsList.map(bounds => bounds[4])),
+      Math.max(...boundsList.map(bounds => bounds[5]))
+    ];
+  } catch (_error) {
+  }
+
+  return null;
+}
+
+function applySceneView(direction) {
+  if (!engine.loaded || !window.BlackHole3D?.Camera) {
+    showSceneAlert("模型还没加载完成，稍等再切换视角");
+    return;
+  }
+
+  const directionMap = {
+    north: "CAM_DIR_BACK",
+    south: "CAM_DIR_FRONT",
+    east: "CAM_DIR_RIGHT",
+    west: "CAM_DIR_LEFT",
+    top: "CAM_DIR_TOP",
+    overview: "CAM_DIR_TOPRIGHTFRONT",
+    home: "CAM_DIR_DEFAULT"
+  };
+  const directionKey = directionMap[direction] || "CAM_DIR_DEFAULT";
+  const locType = window.BlackHole3D?.RECamDirEm?.[directionKey] || "Module.RE_CAM_DIR.DEFAULT";
+
+  try {
+    const bounds = getLoadedSceneBounds();
+    if (bounds && direction !== "home") {
+      const backDepth = direction === "overview" ? 1.45 : direction === "top" ? 1.2 : 1.05;
+      window.BlackHole3D.Camera.setCamLocateToBound(bounds, backDepth, locType);
+    } else {
+      window.BlackHole3D.Camera.setCamLocateDefault(locType, true);
+    }
+    window.BlackHole3D.Camera.setCamPreferFPS(false);
+    el.canvas.focus();
+    const labelMap = {
+      north: "北向总览",
+      south: "南向总览",
+      east: "东向总览",
+      west: "西向总览",
+      top: "俯视全景",
+      overview: "全景鸟瞰",
+      home: "默认视角"
+    };
+    setRoamMode(labelMap[direction] || "静态视角");
+    showSceneAlert(`已切换到${labelMap[direction] || "默认视角"}`);
+  } catch (error) {
+    showSceneAlert(`视角切换失败：${String(error)}`);
+  }
+}
+
 function resetPlatformLoadState(dataSetConfigs) {
   engine.loadMode = "platform-seq";
   engine.pendingDataSetConfigs = [...dataSetConfigs];
+  engine.platformDataSetManifest = [...dataSetConfigs];
   engine.loadedDataSetConfigs = [];
   engine.failedDataSetConfigs = [];
   engine.currentDataSetConfig = null;
@@ -438,10 +674,13 @@ function resetPlatformLoadState(dataSetConfigs) {
   clearDataSetLoadTimer();
 }
 
-function loadDirectDataSets(dataSetConfigs) {
-  engine.loadMode = "direct";
+function loadDirectDataSets(dataSetConfigs, loadMode = "direct") {
+  engine.loadMode = loadMode;
   engine.activeDataSetId = dataSetConfigs[0]?.dataSetId || "";
-  window.BlackHole3D.Model.loadDataSet(dataSetConfigs, true);
+  if (engine.activeDataSetSource !== "platform") {
+    engine.platformDataSetManifest = [];
+  }
+  window.BlackHole3D.Model.loadDataSet(dataSetConfigs.map(toSdkLoadDataSetConfig), true);
 }
 
 function finishPlatformDataSetLoading() {
@@ -460,7 +699,7 @@ function finishPlatformDataSetLoading() {
   }
   engine.activeDataSetSource = "official";
   engine.usingLocal = false;
-  setEngineStatus(`${getSdkSummary()}，平台模型全部失败，正在切换官方演示模型`);
+  setEngineStatus(`${getSdkSummary()}，我的7个模型全部失败，正在切换官方演示模型`);
   loadDirectDataSets([engine.fallbackDataSet]);
 }
 
@@ -473,7 +712,7 @@ function restoreLoadedPlatformDataSets() {
   setEngineStatus(`${getSdkSummary()}，模型平台，正在恢复已成功的 ${engine.loadedDataSetConfigs.length} 组`);
   startDataSetLoadTimer();
   try {
-    window.BlackHole3D.Model.loadDataSet(engine.loadedDataSetConfigs, true);
+    window.BlackHole3D.Model.loadDataSet(engine.loadedDataSetConfigs.map(toSdkLoadDataSetConfig), true);
   } catch (error) {
     console.warn("[BlackHole] 恢复已成功模型失败：", error);
     engine.loadedDataSetConfigs = [];
@@ -522,12 +761,13 @@ function loadNextPlatformDataSet() {
   );
   startDataSetLoadTimer();
   try {
-    console.log("[BlackHole DEBUG] loadDataSet 调用参数:", JSON.stringify(nextConfig, null, 2));
-    console.log("[BlackHole DEBUG] resourcesAddress:", nextConfig.resourcesAddress);
-    console.log("[BlackHole DEBUG] dataSetId:", nextConfig.dataSetId);
-    console.log("[BlackHole DEBUG] context/dataSetSGContent:", nextConfig.context || nextConfig.dataSetSGContent || "(空)");
-    console.log("[BlackHole DEBUG] transInfo:", JSON.stringify(nextConfig.transInfo));
-    window.BlackHole3D.Model.loadDataSet([nextConfig], true);
+    const sdkConfig = toSdkLoadDataSetConfig(nextConfig);
+    console.log("[BlackHole DEBUG] loadDataSet 调用参数:", JSON.stringify(sdkConfig, null, 2));
+    console.log("[BlackHole DEBUG] resourcesAddress:", sdkConfig.resourcesAddress);
+    console.log("[BlackHole DEBUG] dataSetId:", sdkConfig.dataSetId);
+    console.log("[BlackHole DEBUG] context/dataSetSGContent:", sdkConfig.dataSetSGContent || sdkConfig.context || "(空)");
+    console.log("[BlackHole DEBUG] transInfo:", JSON.stringify(sdkConfig.transInfo));
+    window.BlackHole3D.Model.loadDataSet([sdkConfig], true);
   } catch (error) {
     console.error("[BlackHole DEBUG] loadDataSet 抛出异常:", error);
     handlePlatformDataSetFailure(String(error));
@@ -535,24 +775,61 @@ function loadNextPlatformDataSet() {
 }
 
 function startPlatformSequentialLoading(dataSetConfigs) {
-  engine.pendingDataSetConfigs = [];
-  engine.loadedDataSetConfigs = dataSetConfigs;
-  engine.failedDataSetConfigs = [];
-  engine.currentDataSetConfig = null;
-  engine.platformTotalDataSetCount = dataSetConfigs.length;
-  setEngineStatus(`${getSdkSummary()}，场景模型组，正在加载场景及关联的 ${dataSetConfigs.length} 个建筑单元`);
-  startDataSetLoadTimer();
-  try {
-    console.log("[BlackHole DEBUG] 一次性加载整个场景组:", dataSetConfigs);
-    window.BlackHole3D.Model.loadDataSet(dataSetConfigs, true);
-  } catch (error) {
-    console.error("[BlackHole DEBUG] 场景组加载异常:", error);
-    handlePlatformDataSetFailure(String(error));
+  resetPlatformLoadState(dataSetConfigs);
+  setEngineStatus(`${getSdkSummary()}，模型平台，准备逐组加载 ${dataSetConfigs.length} 组模型`);
+  loadNextPlatformDataSet();
+}
+
+function shouldLoadAsGroupedScene(dataSetConfigs) {
+  if (!Array.isArray(dataSetConfigs) || !dataSetConfigs.length) {
+    return false;
   }
+  return dataSetConfigs.every(config => {
+    const resId = config?.resId || "";
+    const resourcesAddress = config?.resourcesAddress || "";
+    const context = config?.dataSetSGContent || config?.context || "";
+    return (
+      /^3a207/i.test(resId) &&
+      /(\/bh-engine\/api\/autoconvert\/EngineRes\/RequestEngineRes|https:\/\/engine3\.bjblackhole\.com\/engineweb\/api\/autoconvert\/EngineRes\/RequestEngineRes)/i.test(resourcesAddress) &&
+      /total\.hugemodel/i.test(context)
+    );
+  });
 }
 
 function buildHugeModelContext(resId) {
   return `<scene>\n  <HugeModel Path="hugemodel/hlod_cache/0/${resId}/total.hugemodel" />\n</scene>`;
+}
+
+function normalizePlatformResourcesAddress(resourcesAddress) {
+  const raw = String(resourcesAddress || "").trim();
+  if (!raw) {
+    return raw;
+  }
+  return raw;
+}
+
+function toSdkLoadDataSetConfig(config) {
+  if (!config) {
+    return config;
+  }
+  return {
+    ...config,
+    dataSetId: config.resId || config.dataSetId || "",
+    resourcesAddress: normalizePlatformResourcesAddress(config.resourcesAddress || ""),
+    dataSetSGContent: config.dataSetSGContent || config.context || "",
+    useTransInfo: config.useTransInfo !== false,
+    transInfo: Array.isArray(config.transInfo)
+      ? config.transInfo
+      : [
+          [1, 1, 1],
+          [0, 0, 0, 1],
+          [0, 0, 0]
+        ]
+  };
+}
+
+function buildImportedDatasetContext(resId) {
+  return `<?xml version="1.0" encoding="utf-8" ?><TotalSce  InitAmbientLUpperClr ="2.000000 2.000000 2.000000"  InitAmbientLLowerClr ="1.300000 1.300000 1.300000"  InitDirectLClr ="8.000000 8.000000 8.000000"  InitDirectLDir ="0.592153 -0.500000 0.631945"  CSMSplitNum ="4" SMTexSize ="1024" ShadowMaxDist ="1.0000e+38" DepthBiasRatio ="0.004000" FilterKernelSize ="3.000000"  ShadowQuality ="3"  ASMinDist_Anchor ="500.000000" ASMinDist_MeasureLine ="500.000000" ASMinDist_Tag ="4000.000000"  CamParamViewer_MoveCoef ="5.000000" CamParamViewer_RotateCoef ="0.003600"  CamParamDragMove_DefaultPlaneH ="1.0000e+38" CamParamDragMove_MaxDragAngle ="1.483600" CamParamDragMove_MaxDragHoriDist ="1.0000e+38" CamParamDragMove_FadeoutTime ="2.000000"  CamParamRotAround_RotateCoef ="0.002600"  CamParamForward_MinAbsCoef ="0.500000" CamParamForward_MaxAbsCoef ="200.000000" CamParamForward_MoveCoef ="1.0000e+38"  CamParamDragView_DefaultDragDist ="50.000000" CamParamRotCamera_RotateCoef ="0.003600"  InitCamLoc ="0" DefaultBackgroundEnable ="0"  InitCamZNear ="1.0000e+38" InitCamZFar ="1.0000e+38"  InitCamPos ="1.0000e+38 1.0000e+38 1.0000e+38" InitCamRotate ="1.0000e+38 1.0000e+38 1.0000e+38 1.0000e+38"><UnVersion><Sky Path_X_P="!(CurDir).\\skybox_default\\Picture\\oasisday_front.jpg.dds" Path_X_N="!(CurDir).\\skybox_default\\Picture\\oasisday_back.jpg.dds"  Path_Y_P="!(CurDir).\\skybox_default\\Picture\\oasisday_right.jpg.dds" Path_Y_N="!(CurDir).\\skybox_default\\Picture\\oasisday_left.jpg.dds"  Path_Z_P="!(CurDir).\\skybox_default\\Picture\\oasisday_top.jpg.dds" Path_Z_N="!(CurDir).\\skybox_default\\Picture\\oasisday_bottom.jpg.dds" /></UnVersion><Version VerSysRoot="!(CurDir).\\HugeModel\\" HugeTexFmts="7" GPURMode="1"><OutVersionSet><OutVer OuterID="0" InnerID="0" /></OutVersionSet><InnerVersionSet><InnerVer InnerID="0" FullCache="1" GPURCache="0"><HugeModel Path="!(MAC1)!(CurDir)./hugemodel/hlod_cache/0/${resId}/total.hugemodel!(MAC2)" Name="${resId}" Scale="1.000000 1.000000 1.000000" Rotate="0.000000 0.000000 0.000000 1.000000" Offset="0.000000 0.000000 0.000000" UsingSSE="1" DivideSSE="5.000000" LoadSSE="5.000000" UnloadSSE="4.000000" ShadowCaster="1" ShadowReceiver="1" ShadowTreeMaxDepth="20" RenderOrder="10" HOQEnable="1" RenderParam0="1.000000 1.000000 1.000000 4.999900" RenderParam1="1.000000 1.000000 1.000000 -1.000000" TexArrayMip="0" TexArrayW="0" TexArrayH="0" TexArrayD="0" TexArrayFmt="DXT1"/></InnerVer></InnerVersionSet></Version></TotalSce>`;
 }
 
 function buildPlatformDataSetConfig(item, index) {
@@ -564,12 +841,27 @@ function buildPlatformDataSetConfig(item, index) {
   if (!resId || !resourcesAddress) {
     return null;
   }
+  const useImportedContext = !request.resourcesAddress && /^https?:\/\//i.test(resourcesAddress);
+  const sceneGraphContent = useImportedContext ? buildImportedDatasetContext(resId) : buildHugeModelContext(resId);
   return {
     name: item?.modelName || `模型_${index + 1}`,
-    dataSetId: request.dataSetId || item?.dataSetId || resId,
+    dataSetId: resId,
     resId,
     resourceId,
-    resourcesAddress,
+    resourcesAddress: normalizePlatformResourcesAddress(resourcesAddress),
+    dataSetType: 0,
+    scale: "1.0 1.0 1.0",
+    rotate: "0.0 0.0 0.0 1.0",
+    translation: "0.0 0.0 0.0",
+    readonlyCoordinate: false,
+    coordinatesConfig: {
+      coordinatesType: "None",
+      coordinates: "",
+      basePoint: "0,0,0",
+      northAngle: "0"
+    },
+    context: sceneGraphContent,
+    dataSetSGContent: sceneGraphContent,
     token: item?.token || shareInfo.token || "",
     projectZoneId: item?.projectZoneId || shareInfo.projectZoneId || "",
     useTransInfo: true,
@@ -583,18 +875,35 @@ function buildPlatformDataSetConfig(item, index) {
 
 async function tryLoadPlatformDataSets() {
   try {
-    const resp = await fetch(engine.platformDataSetConfigUrl, { method: "GET" });
+    if (Array.isArray(platformDataSetManifestSeed) && platformDataSetManifestSeed.length) {
+      const configs = platformDataSetManifestSeed
+        .map(buildPlatformDataSetConfig)
+        .filter(Boolean);
+      console.log("[BlackHole FLOW] tryLoadPlatformDataSets:seed", configs.length);
+      if (configs.length) {
+        return configs;
+      }
+    }
+
+    console.log("[BlackHole FLOW] tryLoadPlatformDataSets:start", engine.platformDataSetConfigUrl);
+    const resp = await fetch(engine.platformDataSetConfigUrl, { method: "GET", cache: "no-store" });
+    console.log("[BlackHole FLOW] tryLoadPlatformDataSets:response", resp.status);
     if (!resp.ok) {
       return [];
     }
-    const payload = await resp.json();
+    const payloadText = await resp.text();
+    const payload = JSON.parse(payloadText);
+    console.log("[BlackHole FLOW] tryLoadPlatformDataSets:payload", Array.isArray(payload) ? payload.length : typeof payload);
     if (!Array.isArray(payload)) {
       return [];
     }
-    return payload
+    const configs = payload
       .map(buildPlatformDataSetConfig)
       .filter(Boolean);
+    console.log("[BlackHole FLOW] tryLoadPlatformDataSets:configs", configs.length);
+    return configs;
   } catch (_error) {
+    console.log("[BlackHole FLOW] tryLoadPlatformDataSets:error", String(_error));
     return [];
   }
 }
@@ -660,9 +969,24 @@ async function handleEngineCreated(e) {
     setEngineStatus("场景初始化失败");
     return;
   }
+  console.log("[BlackHole FLOW] handleEngineCreated:start");
   const dataSetConfigs = await pickDataSetConfigs();
+  console.log("[BlackHole FLOW] activeSource=", engine.activeDataSetSource, "configs=", dataSetConfigs.length);
   applyEngineRuntimeSettings();
   if (engine.activeDataSetSource === "platform") {
+    const grouped = shouldLoadAsGroupedScene(dataSetConfigs);
+    console.log("[BlackHole FLOW] groupedScene=", grouped);
+    if (grouped) {
+      engine.platformDataSetManifest = [...dataSetConfigs];
+      engine.platformTotalDataSetCount = dataSetConfigs.length;
+      engine.loadedDataSetConfigs = [];
+      engine.failedDataSetConfigs = [];
+      engine.loadMode = "direct-group";
+      engine.activeDataSetId = dataSetConfigs.map(item => item.resId || item.dataSetId).join(",");
+      setEngineStatus(`${getSdkSummary()}，我的7个模型，正在整体加载模型组`);
+      loadDirectDataSets(dataSetConfigs, "direct-group");
+      return;
+    }
     startPlatformSequentialLoading(dataSetConfigs);
     return;
   }
@@ -708,12 +1032,19 @@ function initEngine() {
     sysInfo.renderWidth = el.canvas.clientWidth;
     sysInfo.renderHieght = el.canvas.clientHeight;
     window.BlackHole3D.initEngineSys(sysInfo);
-    window.BlackHole3D.Common.setUseWebCache(true);
+    window.BlackHole3D.Common.setUseWebCache(false);
     setEngineStatus(`${getSdkSummary()}，引擎初始化完成`);
   });
   document.addEventListener("RESystemEngineCreated", handleEngineCreated);
   document.addEventListener("REDataSetLoadProgress", event => {
     const percent = event?.detail?.progress ?? 0;
+    if (engine.loadMode === "direct-group") {
+      if (engine.loaded) {
+        return;
+      }
+      setEngineStatus(`${getSdkSummary()}，我的7个模型，模型组加载中 ${percent}%`);
+      return;
+    }
     if (engine.loadMode === "platform-seq" && engine.currentDataSetConfig) {
       setEngineStatus(
         `${getSdkSummary()}，模型平台，${engine.currentDataSetIndex}/${engine.platformTotalDataSetCount} 组加载中 ${percent}%`
@@ -730,6 +1061,18 @@ function initEngine() {
   });
   document.addEventListener("REDataSetLoadFinish", event => {
     const ok = event?.detail?.succeed;
+    if (engine.loadMode === "direct-group") {
+      if (!ok) {
+        setEngineStatus("我的7个模型加载失败");
+        return;
+      }
+      engine.loaded = true;
+      engine.loadedDataSetConfigs = [...engine.platformDataSetManifest];
+      locateCameraOnce();
+      setEngineStatus(`${getSdkSummary()}，我的7个模型，已整体加载完成`);
+      el.canvas.focus();
+      return;
+    }
     if (engine.loadMode === "platform-seq") {
       if (!ok) {
         handlePlatformDataSetFailure("SDK返回失败");
@@ -1103,7 +1446,7 @@ function drawDeviceChart() {
     ctx.font = "12px Microsoft YaHei";
     ctx.fillText(item.name, 18, top + 14);
     ctx.fillStyle = item.color;
-    ctx.font = "bold 13px Orbitron, monospace";
+    ctx.font = "bold 13px Consolas, monospace";
     ctx.fillText(String(item.value), 126 + barWidth + 6, top + 15);
   });
 }
@@ -1784,6 +2127,15 @@ function bindEvents() {
   bindHudPanelToggles();
   updateClock();
   setInterval(updateClock, 1000);
+  if (el.usePlatformBtn) {
+    el.usePlatformBtn.addEventListener("click", () => switchDataSource("platform"));
+  }
+  if (el.useOfficialBtn) {
+    el.useOfficialBtn.addEventListener("click", () => switchDataSource("official"));
+  }
+  if (el.useLocalBtn) {
+    el.useLocalBtn.addEventListener("click", () => switchDataSource("local"));
+  }
   el.weatherSelect.addEventListener("change", e => setWeather(e.target.value));
   el.quickLocateSelect.addEventListener("change", e => {
     if (e.target.value === "") {
@@ -1852,6 +2204,13 @@ function bindEvents() {
   if (el.clearAiBtn) el.clearAiBtn.addEventListener("click", clearAiEvents);
   if (el.startAiApiBtn) el.startAiApiBtn.addEventListener("click", startAiApiPolling);
   if (el.stopAiApiBtn) el.stopAiApiBtn.addEventListener("click", stopAiApiPolling);
+  if (el.viewNorthBtn) el.viewNorthBtn.addEventListener("click", () => applySceneView("north"));
+  if (el.viewSouthBtn) el.viewSouthBtn.addEventListener("click", () => applySceneView("south"));
+  if (el.viewEastBtn) el.viewEastBtn.addEventListener("click", () => applySceneView("east"));
+  if (el.viewWestBtn) el.viewWestBtn.addEventListener("click", () => applySceneView("west"));
+  if (el.viewTopBtn) el.viewTopBtn.addEventListener("click", () => applySceneView("top"));
+  if (el.viewOverviewBtn) el.viewOverviewBtn.addEventListener("click", () => applySceneView("overview"));
+  if (el.viewHomeBtn) el.viewHomeBtn.addEventListener("click", () => applySceneView("home"));
 }
 
 async function init() {
